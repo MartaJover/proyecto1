@@ -15,8 +15,8 @@ const header =
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
   <button type="button" id="darkMode" aria-label="Dark Mode">
-    <span class="lightMode">☀️</span>
-    <span class="darkMode">🌙</span>
+    <span class="sun-icon">☀️</span>
+    <span class="moon-icon">🌙</span>
   </button>
   <button class="hamburger" aria-expanded="false" aria-label="Open Menu">
     <span></span>
