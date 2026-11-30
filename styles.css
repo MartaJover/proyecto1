@@ -300,10 +300,13 @@ header {
 
 html,
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   color: var(--dark);
   background-color: var(--light);
   font-family: 'Roboto', sans-serif;
+  min-height: 100vh
 }
 
 h1 {
@@ -374,6 +377,8 @@ main {
   padding: var(--spacing-2xl) var(--spacing-lg);
   color: var(--grey-dark);
   max-width: 1200px;
+  flex: 1;
+  width: 100%;
 }
 
 .navbar{
@@ -693,4 +698,28 @@ body.dark-mode textarea:focus {
   padding: 3px 8px;
   border-radius: var(--radius-sm);
   font-weight: var(--font-medium);
+}
+
+footer{
+  background-color: var(--grey-dark);
+  color: var(--grey-light);
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+.footer-nav{
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+.footer-nav a{
+  color: var(--grey-light);
+  font-weight: var(--font-medium);
+  transition: color var(--transition-base);
+}
+.footer-nav a:hover{
+  color: var(--highlight);
+}
+footer p{
+  margin: var(--spacing-xs) 0;
 }
