@@ -2,7 +2,7 @@ import cheatsheets from "../data/cheatsheets"
 
 function creatHTMLCheatsheets (cheatsheet) {
     return `
-    <a href="./${}">
+    <a href="">
         <div>
         </div>
     </a>
