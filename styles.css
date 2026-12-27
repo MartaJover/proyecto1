@@ -723,3 +723,92 @@ footer{
 footer p{
   margin: var(--spacing-xs) 0;
 }
+
+/* Cheatsheets */
+
+#cheatsheets-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.cheatsheet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  min-height: 190px;
+  padding: var(--spacing-md);
+  background: var(--white);
+  border: 1px solid var(--grey-light);
+  border-radius: var(--radius-lg);
+  color: var(--primary);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cheatsheet-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.cheatsheet-icon-wrapper {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--grey-light);
+}
+
+.cheatsheet-icon-wrapper img {
+  width: 28px;
+  height: 28px;
+}
+
+.cheatsheet-card h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.cheatsheet-card p {
+  margin: 0;
+  color: var(--grey);
+  font-size: var(--fs-sm);
+}
+
+/*Recursos*/
+
+#resources-container{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.resource-category{
+  flex: 1 1 260px;
+  max-width: 360px;
+  padding: var(--spacing-md);
+  background: var(--white);
+  border: 1px solid var(--grey-light);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.resource-category h3 {
+  margin-bottom:  var(--spacing-sm);
+  color: var(--primary);
+  font-size: var(--fs-lg);
+}
+
+.resource-category ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
