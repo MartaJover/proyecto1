@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
-        <title>Marta Jover - CV y Portfolio</title>
+        <title>Cheatsheet HTML5 - Marta Jover</title>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="./reset.css" />
         <link rel="stylesheet" href="./styles.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,27 +12,229 @@
           href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
           rel="stylesheet"
         />
-        <!--
-          Need a visual blank slate?
-          Remove all code in `styles.css`!
-        -->
         <script type="module" src="./js/main.js"></script>
       </head>
 <body>
     <header></header>
-    <nav class="cheatsheet-nav" id="cheatsheetNav">
+    <nav class="cheatsheet-nav" aria-label="Secciones de la cheatsheet HTML5">
       <a href="#estructura">Estructura</a>
-      <a href="#meta">Meta</a>
-      <a href="#texto">Texto</a>
-      <a href="#enlaces">Enlaces</a>
-      <a href="#listas">Listas</a>
-      <a href="#media">Media</a>
-      <a href="#forms">Formularios</a>
       <a href="#semantica">Semántica</a>
-      <a href="#globales">Atributos</a>
-      <a href="#a11y">A11y</a>
+      <a href="#texto">Texto y enlaces</a>
+      <a href="#listas">Listas</a>
+      <a href="#formularios">Formularios</a>
+      <a href="#inputs">Inputs</a>
+      <a href="#multimedia">Multimedia</a>
+      <a href="#atributos">Atributos</a>
+      <a href="#meta-seo">Meta y SEO</a>
+      <a href="#mejores-practicas">Mejores prácticas</a>
     </nav>
-    <main></main>
+    <main>
+      <section class="cheatsheet-hero" aria-labelledby="cheatsheet-title">
+        <h1 id="cheatsheet-title">Cheatsheet HTML5</h1>
+      </section>
+
+      <section class="cheatsheet-content" aria-label="Contenido de la cheatsheet HTML5">
+        <article class="cheatsheet-topic" id="estructura">
+          <h2>Estructura base (plantilla mínima)</h2>
+          <p class="cheatsheet-description">Plantilla mínima recomendada.</p>
+          <section class="cheatsheet-code" aria-label="Código de estructura base">
+            <pre><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;meta name="description" content="Descripción corta para SEO" /&gt;
+  &lt;link rel="icon" href="/favicon.ico" /&gt;
+  &lt;link rel="stylesheet" href="styles.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola HTML&lt;/h1&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="semantica">
+          <h2>Semántica (layout típico)</h2>
+          <p class="cheatsheet-description">header/footer: cabecera/pie de página o de una sección. nav: bloque de navegación. main: contenido principal (1 por página).</p>
+          <section class="cheatsheet-code" aria-label="Código de layout semántico">
+            <pre><code>&lt;header&gt;
+  &lt;nav&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;a href="/blog"&gt;Blog&lt;/a&gt;
+    &lt;a href="/contacto"&gt;Contacto&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Sección&lt;/h2&gt;
+    &lt;p&gt;Contenido agrupado por tema.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Artículo&lt;/h2&gt;
+    &lt;p&gt;Contenido independiente (post/noticia).&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;
+    &lt;h3&gt;Relacionado&lt;/h3&gt;
+    &lt;p&gt;Info secundaria.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;small&gt;© 2026&lt;/small&gt;
+&lt;/footer&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="texto">
+          <h2>Texto, enlaces y rutas</h2>
+          <p class="cheatsheet-description">strong = importancia, em = énfasis (no solo “negrita” y “cursiva”).</p>
+          <section class="cheatsheet-code" aria-label="Código de texto y enlaces">
+            <pre><code>&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;h2&gt;Subtítulo&lt;/h2&gt;
+&lt;p&gt;Texto normal con &lt;strong&gt;importancia&lt;/strong&gt; y &lt;em&gt;énfasis&lt;/em&gt;.&lt;/p&gt;
+
+&lt;a href="https://ejemplo.com" target="_blank" rel="noopener noreferrer"&gt;Enlace externo&lt;/a&gt;
+&lt;a href="/contacto"&gt;Enlace interno&lt;/a&gt;
+
+&lt;img src="img/logo.png" alt="Logo de la marca" /&gt;
+&lt;br /&gt;
+&lt;hr /&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="listas">
+          <h2>Listas</h2>
+          <p class="cheatsheet-description">ul: lista sin orden. ol: pasos / ranking / orden.</p>
+          <section class="cheatsheet-code" aria-label="Código de listas">
+            <pre><code>&lt;ul&gt;
+  &lt;li&gt;Elemento&lt;/li&gt;
+  &lt;li&gt;Elemento&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Paso 1&lt;/li&gt;
+  &lt;li&gt;Paso 2&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="formularios">
+          <h2>Formularios (lo esencial)</h2>
+          <p class="cheatsheet-description">label + for debe apuntar al id del campo.</p>
+          <section class="cheatsheet-code" aria-label="Código de formulario">
+            <pre><code>&lt;form action="/enviar" method="post"&gt;
+  &lt;label for="name"&gt;Nombre&lt;/label&gt;
+  &lt;input id="name" name="name" type="text" placeholder="Tu nombre" required /&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required /&gt;
+
+  &lt;label for="age"&gt;Edad&lt;/label&gt;
+  &lt;input id="age" name="age" type="number" min="0" max="120" /&gt;
+
+  &lt;label for="msg"&gt;Mensaje&lt;/label&gt;
+  &lt;textarea id="msg" name="msg" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+  &lt;button type="reset"&gt;Limpiar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="inputs">
+          <h2>Inputs comunes (login, selección, ficheros)</h2>
+          <p class="cheatsheet-description">Password, Checkbox, Radio, Select y File.</p>
+          <section class="cheatsheet-code" aria-label="Código de inputs comunes">
+            <pre><code>&lt;label for="pass"&gt;Contraseña&lt;/label&gt;
+&lt;input id="pass" name="password" type="password" required /&gt;
+
+&lt;label&gt;
+  &lt;input type="checkbox" name="terms" required /&gt;
+  Acepto términos
+&lt;/label&gt;
+
+&lt;p&gt;Plan:&lt;/p&gt;
+&lt;label&gt;&lt;input type="radio" name="plan" value="basic" checked /&gt; Basic&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="plan" value="pro" /&gt; Pro&lt;/label&gt;
+
+&lt;label for="country"&gt;País&lt;/label&gt;
+&lt;select id="country" name="country"&gt;
+  &lt;option value="es"&gt;España&lt;/option&gt;
+  &lt;option value="pt"&gt;Portugal&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;label for="cv"&gt;Sube tu CV&lt;/label&gt;
+&lt;input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx" /&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="multimedia">
+          <h2>Multimedia (audio, vídeo e iframe)</h2>
+          <p class="cheatsheet-description">figure/figcaption para contenido con pie. controls para permitir play/pausa.</p>
+          <section class="cheatsheet-code" aria-label="Código de multimedia">
+            <pre><code>&lt;figure&gt;
+  &lt;img src="img/foto.jpg" alt="Paisaje al atardecer" /&gt;
+  &lt;figcaption&gt;Atardecer en la costa.&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;audio controls src="audio/pista.mp3"&gt;&lt;/audio&gt;
+
+&lt;video controls width="480" src="video/demo.mp4"&gt;&lt;/video&gt;
+
+&lt;iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="YouTube video player"
+  allowfullscreen
+&gt;&lt;/iframe&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="atributos">
+          <h2>Atributos clave (id, class, data-*)</h2>
+          <p class="cheatsheet-description">id: único en la página (anclas, JS, accesibilidad).</p>
+          <section class="cheatsheet-code" aria-label="Código de atributos">
+            <pre><code>&lt;section id="pricing" class="section section--pricing"&gt;
+  &lt;h2 class="section__title"&gt;Precios&lt;/h2&gt;
+  &lt;button class="btn" data-plan="pro" aria-label="Elegir plan Pro"&gt;
+    Elegir
+  &lt;/button&gt;
+&lt;/section&gt;</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="meta-seo">
+          <h2>Meta/SEO básico (head útil)</h2>
+          <p class="cheatsheet-description">Resumen de 150-160 caracteres aprox.</p>
+          <section class="cheatsheet-code" aria-label="Código de meta y SEO">
+            <pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+  &lt;title&gt;Título de la página&lt;/title&gt;
+  &lt;meta name="description" content="Resumen de 150-160 caracteres aprox." /&gt;
+
+  &lt;meta property="og:title" content="Título para redes" /&gt;
+  &lt;meta property="og:description" content="Descripción para redes" /&gt;
+  &lt;meta property="og:image" content="https://site.com/og.png" /&gt;
+&lt;/head&gt;</code></pre>
+          </section>
+        </article>
+      </section>
+
+      <section class="cheatsheet-best-practices" id="mejores-practicas" aria-labelledby="best-practices-title">
+        <h2 id="best-practices-title">Mini checklist</h2>
+        <ul>
+          <li><code>doctype</code>, <code>lang</code>, <code>charset</code>, <code>viewport</code>.</li>
+          <li>Semántica: <code>header</code>/<code>nav</code>/<code>main</code>/<code>section</code>/<code>article</code>/<code>footer</code>.</li>
+          <li>Imágenes con <code>alt</code>.</li>
+          <li>Formularios con <code>label</code> + <code>name</code> + <code>required</code> cuando toque.</li>
+          <li>Estructura clara: headings en orden (<code>h1</code> → <code>h2</code> → <code>h3</code> …).</li>
+        </ul>
+      </section>
+    </main>
     <footer></footer>
 </body>
 </html>

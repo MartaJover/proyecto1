@@ -779,6 +779,132 @@ footer p{
   font-size: var(--fs-sm);
 }
 
+.cheatsheet-hero,
+.cheatsheet-content,
+.cheatsheet-best-practices {
+  margin-bottom: var(--spacing-xl);
+}
+
+.cheatsheet-hero h1 {
+  margin-bottom: 0;
+  color: var(--primary);
+  font-size: var(--fs-4xl);
+}
+
+.cheatsheet-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: flex-start;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  overflow-x: auto;
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-light);
+}
+
+.cheatsheet-nav a {
+  flex: 0 0 auto;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  color: var(--primary);
+}
+
+.cheatsheet-nav a:hover,
+.cheatsheet-nav a:focus-visible {
+  background: var(--grey-light);
+}
+
+.cheatsheet-topic,
+.cheatsheet-best-practices {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--grey-light);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  scroll-margin-top: 6rem;
+}
+
+.cheatsheet-topic h2,
+.cheatsheet-best-practices h2 {
+  margin-bottom: var(--spacing-xs);
+  color: var(--primary);
+  font-size: var(--fs-xl);
+  font-weight: var(--font-bold);
+  line-height: 1.35;
+}
+
+.cheatsheet-description {
+  margin-bottom: var(--spacing-sm);
+  color: var(--grey-dark);
+  line-height: 1.6;
+}
+
+.cheatsheet-code {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--light);
+}
+
+.cheatsheet-code pre {
+  margin: 0;
+  padding: var(--spacing-sm);
+  overflow-x: auto;
+  color: var(--dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.cheatsheet-code code,
+.cheatsheet-best-practices code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.cheatsheet-best-practices ul {
+  display: grid;
+  gap: var(--spacing-xs);
+  padding-left: var(--spacing-md);
+  list-style: disc;
+  line-height: 1.6;
+}
+
+.cheatsheet-best-practices li {
+  padding-left: var(--spacing-xs);
+}
+
+body.dark-mode .cheatsheet-topic,
+body.dark-mode .cheatsheet-best-practices,
+body.dark-mode .cheatsheet-nav {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+}
+
+body.dark-mode .cheatsheet-code {
+  background: #1e1e1e;
+}
+
+body.dark-mode .cheatsheet-code pre {
+  color: var(--primary);
+}
+
+@media (max-width: 576px) {
+  .cheatsheet-nav {
+    padding-right: var(--spacing-sm);
+    padding-left: var(--spacing-sm);
+  }
+
+  .cheatsheet-hero h1 {
+    font-size: var(--fs-3xl);
+  }
+
+  .cheatsheet-topic,
+  .cheatsheet-best-practices {
+    padding: var(--spacing-sm);
+  }
+}
+
 /*Recursos*/
 
 #resources-container{
