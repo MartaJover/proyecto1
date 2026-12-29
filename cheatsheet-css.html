@@ -1,39 +1,358 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <title>Marta Jover - CV y Portfolio</title>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="stylesheet" href="./reset.css" />
-        <link rel="stylesheet" href="./styles.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-          rel="stylesheet"
-        />
-        <!--
-          Need a visual blank slate?
-          Remove all code in `styles.css`!
-        -->
-        <script type="module" src="./js/main.js"></script>
-      </head>
-<body>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cheatsheet CSS3 - Marta Jover</title>
+    <link rel="stylesheet" href="./reset.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
     <header></header>
+    <nav class="cheatsheet-nav" aria-label="Secciones de la cheatsheet CSS3">
+      <a href="#base-selectores">Base y selectores</a>
+      <a href="#colores-texto">Colores y texto</a>
+      <a href="#box-model">Box Model y display</a>
+      <a href="#layout">Layout</a>
+      <a href="#transform-position">Transform y position</a>
+      <a href="#componentes">Botones y formularios</a>
+      <a href="#responsive">Responsive</a>
+      <a href="#mejores-practicas">Mini checklist</a>
+    </nav>
+
     <main>
-      <nav class="cheatsheet-nav" id="cheatsheetNav">
-        <a href="#estructura">Estructura</a>
-        <a href="#meta">Meta</a>
-        <a href="#texto">Texto</a>
-        <a href="#enlaces">Enlaces</a>
-        <a href="#listas">Listas</a>
-        <a href="#media">Media</a>
-        <a href="#forms">Formularios</a>
-        <a href="#semantica">Semántica</a>
-        <a href="#globales">Atributos</a>
-        <a href="#a11y">A11y</a>
-      </nav>
+      <section class="cheatsheet-hero" aria-labelledby="cheatsheet-title">
+        <h1 id="cheatsheet-title">Cheatsheet CSS3</h1>
+      </section>
+
+      <section class="cheatsheet-content" aria-label="Contenido de la cheatsheet CSS3">
+        <article class="cheatsheet-topic" id="base-selectores">
+          <h2>Estructura base, selectores y especificidad</h2>
+          <p class="cheatsheet-description">Reset base, selectores esenciales y orden de fuerza (aprox).</p>
+          <section class="cheatsheet-code" aria-label="Código de estructura base, selectores y especificidad">
+            <pre><code>/* Estructura base y reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Enlaces sin “subrayado” por defecto (opcional) */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Selectores esenciales */
+p {} /* Por etiqueta */
+.card {} /* Por clase (lo más usado) */
+#header {} /* Por id (evitar para estilos, mejor para anclas/JS) */
+.nav a {} /* Descendiente */
+.nav &gt; a {} /* Hijo directo */
+h1, h2, h3 {} /* Múltiples */
+a:hover {} /* Estado */
+button:disabled {}
+input[type="email"] {} /* Atributo */
+
+/* Especificidad: gana este */
+#app .btn {
+  padding: 12px;
+}
+
+/* Pierde contra el anterior */
+.btn {
+  padding: 8px;
+}</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="colores-texto">
+          <h2>Colores, variables y tipografía</h2>
+          <p class="cheatsheet-description">CSS custom properties, tamaño, interlineado, márgenes, alineación y color del texto.</p>
+          <section class="cheatsheet-code" aria-label="Código de colores, variables y tipografía">
+            <pre><code>:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --primary: #3a8de0;
+  --muted: #f2f2f2;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btn {
+  background: var(--primary);
+  color: white;
+}
+
+.panel {
+  background: var(--muted);
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.center {
+  text-align: center;
+}
+
+.muted {
+  color: #666;
+}</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="box-model">
+          <h2>Box Model y display</h2>
+          <p class="cheatsheet-description">margin: espacio por fuera. padding: espacio por dentro. block ocupa el ancho disponible; inline no respeta width/height.</p>
+          <section class="cheatsheet-code" aria-label="Código de Box Model y display">
+            <pre><code>.card {
+  margin: 16px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+/* Separación típica entre elementos */
+.stack &gt; * + * {
+  margin-top: 12px;
+}
+
+.block {
+  display: block; /* ocupa todo el ancho disponible */
+}
+
+.inline {
+  display: inline; /* no respeta width/height */
+}
+
+.inlineBlock {
+  display: inline-block; /* respeta width/height y se alinea en línea */
+}</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="layout">
+          <h2>Flexbox, width, max-width y centrado</h2>
+          <p class="cheatsheet-description">Wrap (cuando no cabe). margin: 0 auto centra horizontalmente; padding añade aire lateral.</p>
+          <section class="cheatsheet-code" aria-label="Código de Flexbox y contenedores">
+            <pre><code>/* Contenedor flex */
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Wrap (cuando no cabe) */
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wrap &gt; .item {
+  flex: 1 1 220px; /* crece | encoge | base */
+}
+
+/* Centrar un bloque */
+.centerBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto; /* centra horizontal */
+  padding: 0 16px; /* aire lateral */
+}</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="transform-position">
+          <h2>Transformaciones y position</h2>
+          <p class="cheatsheet-description">transform permite rotar, escalar, mover o inclinar un elemento sin afectar el flujo normal del documento.</p>
+          <section class="cheatsheet-code" aria-label="Código de transformaciones y position">
+            <pre><code>.caja-rotada {
+  transform: rotate(45deg);
+  transform-origin: top left;
+}
+
+.boton-zoom:hover {
+  transform: scale(1.2);
+  transition: transform 0.3s ease-out;
+}
+
+/* relative: referencia para hijos absolute */
+.card {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* fixed: se queda pegado a la pantalla */
+.fab {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+}
+
+/* sticky: se pega al hacer scroll dentro de su flujo */
+.stickyNav {
+  position: sticky;
+  top: 0;
+  background: white;
+}</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="componentes">
+          <h2>Backgrounds, bordes, botones y formularios</h2>
+          <p class="cheatsheet-description">Patrón reutilizable de botón y clases de formulario.</p>
+          <section class="cheatsheet-code" aria-label="Código de fondos, botones y formularios">
+            <pre><code>.hero {
+  background: #f5f5f5;
+  border-bottom: 1px solid #eee;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e6e6e6;
+  border-radius: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: #3a8de0;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: #ccc;
+  color: #1a1a1a;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form {
+  max-width: 520px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.input,
+.textarea,
+.select {
+  padding: 10px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 10px;
+  font: inherit;
+  background: white;
+}
+
+.help {
+  font-size: 0.875rem;
+  color: #666;
+}</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="responsive">
+          <h2>Responsive (media queries)</h2>
+          <p class="cheatsheet-description">Mobile first: estilos base para móvil. A partir de 768px (tablet).</p>
+          <section class="cheatsheet-code" aria-label="Código responsive con media query">
+            <pre><code>/* Mobile first: estilos base para móvil */
+/* A partir de 768px (tablet) */
+@media (min-width: 768px) {
+  .row {
+    justify-content: space-between;
+  }
+
+  .sidebarLayout {
+    display: flex;
+    gap: 16px;
+  }
+
+  .sidebarLayout__main {
+    flex: 1;
+  }
+
+  .sidebarLayout__aside {
+    width: 280px;
+  }
+}</code></pre>
+          </section>
+        </article>
+      </section>
+
+      <section class="cheatsheet-best-practices" id="mejores-practicas" aria-labelledby="best-practices-title">
+        <h2 id="best-practices-title">Mini checklist CSS</h2>
+        <ul>
+          <li>Reset suave (<code>box-sizing</code>, <code>body margin: 0</code>).</li>
+          <li>container con <code>max-width</code> + <code>margin: 0 auto</code>.</li>
+          <li>Flexbox para layouts.</li>
+          <li>Formularios con clases (<code>.field</code>, <code>.input</code>, <code>.label</code>).</li>
+          <li>Responsive con <code>@media (min-width: ...)</code>.</li>
+        </ul>
+      </section>
     </main>
     <footer></footer>
-</body>
+  </body>
 </html>

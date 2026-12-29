@@ -801,6 +801,7 @@ footer p{
   overflow-x: auto;
   background: var(--white);
   border-bottom: 1px solid var(--grey-light);
+  font-size: var(--fs-sm);
 }
 
 .cheatsheet-nav a {

@@ -1,39 +1,393 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <title>Marta Jover - CV y Portfolio</title>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="stylesheet" href="./reset.css" />
-        <link rel="stylesheet" href="./styles.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-          rel="stylesheet"
-        />
-        <!--
-          Need a visual blank slate?
-          Remove all code in `styles.css`!
-        -->
-        <script type="module" src="./js/main.js"></script>
-      </head>
-<body>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cheatsheet JavaScript - Marta Jover</title>
+    <link rel="stylesheet" href="./reset.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
     <header></header>
+    <nav class="cheatsheet-nav" aria-label="Secciones de la cheatsheet JavaScript">
+      <a href="#fundamentos">Fundamentos</a>
+      <a href="#arrays-control">Arrays y control</a>
+      <a href="#funciones">Funciones y console</a>
+      <a href="#dom">DOM</a>
+      <a href="#eventos">Eventos y formularios</a>
+      <a href="#destructuring-spread">Destructuring, spread y rest</a>
+      <a href="#bucles-storage">Bucles y LocalStorage</a>
+      <a href="#mejores-practicas">Buenas prácticas</a>
+    </nav>
+
     <main>
-      <nav class="cheatsheet-nav" id="cheatsheetNav">
-        <a href="#estructura">Estructura</a>
-        <a href="#meta">Meta</a>
-        <a href="#texto">Texto</a>
-        <a href="#enlaces">Enlaces</a>
-        <a href="#listas">Listas</a>
-        <a href="#media">Media</a>
-        <a href="#forms">Formularios</a>
-        <a href="#semantica">Semántica</a>
-        <a href="#globales">Atributos</a>
-        <a href="#a11y">A11y</a>
-      </nav>
+      <section class="cheatsheet-hero" aria-labelledby="cheatsheet-title">
+        <h1 id="cheatsheet-title">Cheatsheet JavaScript</h1>
+      </section>
+
+      <section class="cheatsheet-content" aria-label="Contenido de la cheatsheet JavaScript">
+        <article class="cheatsheet-topic" id="fundamentos">
+          <h2>Variables, tipos, operadores y strings</h2>
+          <p class="cheatsheet-description">Usa const por defecto, let solo si vas a reasignar y evita var. Comparación estricta: valor y tipo.</p>
+          <section class="cheatsheet-code" aria-label="Código de fundamentos de JavaScript">
+            <pre><code>// Variables: var vs let vs const
+const nombre = "Data"; // no reasignable
+let edad = 42; // reasignable
+var antiguo = "evitar"; // scope raro, evitar
+
+// let y const: bloque { }
+// var: función
+
+// Tipos de datos
+const texto = "Hola"; // String
+const numero = 42; // Number
+const ok = true; // Boolean
+const lista = [1, 2, 3]; // Array (objeto)
+const persona = { nombre: "Carlos" }; // Object
+let x; // Undefined (declarada, sin valor)
+const y = null; // Null (ausencia intencional)
+typeof null; // "object" (curiosidad histórica)
+
+// Operadores aritméticos y asignación
+2 + 2; // 4
+10 % 3; // 1
+let total = 5;
+total += 1; // 6
+total -= 2; // 4
+
+// Comparación
+5 == "5"; // true (compara el valor)
+5 === "5"; // false (compara el valor y el tipo)
+5 !== "5"; // true
+
+// Operadores lógicos
+true &amp;&amp; false; // false
+true || false; // true
+!true; // false
+
+// Concatenación y template literal
+"Hola" + " " + "web"; // "Hola web"
+const saludo1 = "Hola " + nombre;
+const saludo2 = `Hola ${nombre}`;
+
+// Métodos comunes de strings
+"hola".toUpperCase(); // "HOLA"
+" hi ".trim(); // "hi"
+"hola".includes("ho"); // true
+"hola".slice(0, 2); // "ho"</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="arrays-control">
+          <h2>Arrays, bucles for y condicionales</h2>
+          <p class="cheatsheet-description">Arrays: declarar, acceder, consultar length y usar métodos básicos. for: inicialización, condición y actualización.</p>
+          <section class="cheatsheet-code" aria-label="Código de arrays y control">
+            <pre><code>const colores = ["rojo", "verde", "azul"];
+console.log(colores[0]); // "rojo"
+console.log(colores.length); // 3
+
+const copia = colores.slice(); // copia superficial
+const parte = colores.slice(0, 2); // subarray
+colores.push("morado"); // añade al final
+colores.pop(); // quita último
+colores.unshift("negro"); // añade al principio
+colores.shift(); // quita primero
+
+for (let i = 0; i &lt; 3; i++) {
+  console.log("Iteración: " + i);
+}
+// 0, 1, 2
+
+const edad = 18;
+if (edad &gt;= 18) {
+  console.log("Mayor de edad");
+} else {
+  console.log("Menor de edad");
+}</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="funciones">
+          <h2>Funciones y console</h2>
+          <p class="cheatsheet-description">function declara; nombre indica cómo la llamas; parámetros son lo que recibe; return, lo que devuelve.</p>
+          <section class="cheatsheet-code" aria-label="Código de funciones y console">
+            <pre><code>function sumar(a, b) {
+  return a + b;
+}
+
+const resultado = sumar(5, 3); // 8
+
+console.log("texto");
+console.warn("warning");
+console.error("error");
+console.table([{ a: 1 }, { a: 2 }]);</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="dom">
+          <h2>DOM: selección, nodos y contenido</h2>
+          <p class="cheatsheet-description">Usa querySelector / querySelectorAll como estándar. textContent inserta solo texto; innerHTML inserta HTML (usar con cuidado).</p>
+          <section class="cheatsheet-code" aria-label="Código de selección y manipulación del DOM">
+            <pre><code>// Tipos de nodos: document, elemento, texto y atributos
+
+// Seleccionar elementos
+const title = document.getElementById("title");
+const card = document.querySelector(".card");
+const items = document.querySelectorAll("li"); // NodeList
+items.forEach((li) =&gt; {
+  li.textContent = "item";
+});
+
+// Padres, hijos y hermanos
+const el = document.querySelector(".item");
+el.parentElement;
+el.children;
+el.firstElementChild;
+el.lastElementChild;
+el.nextElementSibling;
+el.previousElementSibling;
+
+// Leer y cambiar contenido
+const box = document.querySelector(".box");
+box.textContent = "Nuevo texto"; // solo texto
+box.innerHTML = "&lt;strong&gt;Nuevo&lt;/strong&gt;"; // usar con cuidado
+
+// Crear e insertar nodos
+const li = document.createElement("li");
+li.textContent = "Nuevo item"; // texto seguro
+const text = document.createTextNode("Hola"); // nodo texto
+
+const list = document.querySelector("#list");
+list.append(li); // al final
+list.prepend(li); // al inicio
+list.insertBefore(li, list.children[1]);
+li.remove();</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="eventos">
+          <h2>Eventos, formularios y delegación</h2>
+          <p class="cheatsheet-description">Eventos comunes: click, submit, input, change, keydown, keyup y focus. preventDefault evita recargar la página.</p>
+          <section class="cheatsheet-code" aria-label="Código de eventos, formularios y delegación">
+            <pre><code>// Atributos, estilos y clases
+const link = document.querySelector("a");
+link.setAttribute("href", "https://example.com"); // escribir
+const href = link.getAttribute("href"); // leer
+link.removeAttribute("target"); // borrar
+
+const img = document.querySelector("img");
+img.src = "/foto.png";
+img.alt = "Descripción";
+
+const box = document.querySelector(".box");
+box.style.backgroundColor = "yellow"; // inline: pruebas rápidas
+box.style.padding = "12px";
+box.classList.add("active");
+box.classList.remove("active");
+box.classList.toggle("active");
+box.classList.contains("active"); // true/false
+
+// addEventListener
+const btn = document.querySelector("#btn");
+btn.addEventListener("click", () =&gt; {
+  console.log("click");
+});
+
+// event object: target y currentTarget
+const list = document.querySelector("#list");
+list.addEventListener("click", (e) =&gt; {
+  console.log("target:", e.target); // donde se hizo click (hijo real)
+  console.log("current:", e.currentTarget); // el que escucha (list)
+});
+
+// Leer input.value y limpiar
+const input = document.querySelector("#name");
+const send = document.querySelector("#send");
+send.addEventListener("click", () =&gt; {
+  const value = input.value;
+  console.log(value);
+  input.value = "";
+});
+
+// Evento submit
+const form = document.querySelector("#form");
+const email = document.querySelector("#email");
+form.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  console.log("Email:", email.value);
+});
+
+// Delegación de eventos para listas dinámicas
+const ul = document.querySelector("#todos");
+ul.addEventListener("click", (e) =&gt; {
+  if (e.target.matches("button.remove")) {
+    e.target.closest("li").remove();
+  }
+});
+
+// Crear, pintar y borrar un item
+const taskInput = document.querySelector("#task");
+const add = document.querySelector("#add");
+const taskList = document.querySelector("#list");
+add.addEventListener("click", () =&gt; {
+  const text = taskInput.value.trim();
+  if (!text) return;
+  const li = document.createElement("li");
+  li.textContent = text;
+  const remove = document.createElement("button");
+  remove.textContent = "X";
+  remove.classList.add("remove");
+  li.append(" ", remove);
+  taskList.append(li);
+  taskInput.value = "";
+});
+taskList.addEventListener("click", (e) =&gt; {
+  if (e.target.matches(".remove")) {
+    e.target.closest("li").remove();
+  }
+});</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="destructuring-spread">
+          <h2>Destructuring, Spread ... y Rest ...</h2>
+          <p class="cheatsheet-description">Extraer propiedades y posiciones, copiar y unir arrays u objetos, y capturar el resto.</p>
+          <section class="cheatsheet-code" aria-label="Código de destructuring, spread y rest">
+            <pre><code>// Destructuring de objetos
+const user = { id: 1, name: "Ana", role: "admin" };
+const { id, name } = user;
+const { name: username } = user;
+const { city = "Madrid" } = user;
+const data = { profile: { email: "a@a.com" } };
+const { profile: { email } } = data;
+const printUser = ({ name, role }) =&gt; `${name} - ${role}`;
+printUser(user);
+
+// Destructuring de arrays
+const nums = [10, 20, 30];
+const [a, b] = nums; // a=10, b=20
+const [, , c] = nums; // c=30 (saltas posiciones)
+const [x = 1, y = 2] = []; // defaults: x=1, y=2
+let p = "A";
+let q = "B";
+[p, q] = [q, p]; // p="B", q="A"
+
+// Spread: arrays
+const values = [1, 2, 3];
+const copiedValues = [...values];
+const nextValues = [...values, 4]; // al final
+const firstValues = [0, ...values]; // al inicio
+const combinedValues = [...[1, 2], ...[3, 4]]; // [1, 2, 3, 4]
+
+// Spread: objetos
+const profile = { name: "Ana", role: "user" };
+const copiedProfile = { ...profile };
+const updatedProfile = { ...profile, role: "admin" };
+const merged = { ...{ x: 1, y: 2 }, ...{ y: 99, z: 3 } };
+
+// Rest: capturar el resto
+const { role: userRole, ...publicData } = { id: 1, name: "Ana", role: "admin" };
+const [first, ...rest] = [1, 2, 3, 4];
+const sumAll = (...numbers) =&gt; numbers.reduce((acc, n) =&gt; acc + n, 0);
+sumAll(1, 2, 3); // 6</code></pre>
+          </section>
+        </article>
+
+        <article class="cheatsheet-topic" id="bucles-storage">
+          <h2>Bucles avanzados, métodos de arrays y LocalStorage</h2>
+          <p class="cheatsheet-description">for...of para arrays; for...in para claves de objetos. LocalStorage guarda strings.</p>
+          <section class="cheatsheet-code" aria-label="Código de bucles, métodos de arrays y LocalStorage">
+            <pre><code>// Bucles avanzados: for...of
+const items = ["a", "b", "c"];
+for (const item of items) {
+  console.log(item);
+}
+
+for (const [i, item] of items.entries()) {
+  console.log(i, item);
+}
+
+// for...in para recorrer claves de objetos
+const user = { name: "Ana", role: "admin" };
+for (const key in user) {
+  console.log(key, user[key]);
+}
+
+// Alternativa moderna
+for (const [key, value] of Object.entries(user)) {
+  console.log(key, value);
+}
+
+// forEach vs map vs filter
+const nums = [1, 2, 3];
+nums.forEach((n) =&gt; console.log(n)); // recorre, NO devuelve array
+const doubled = nums.map((n) =&gt; n * 2); // DEVUELVE array nuevo
+const evens = nums.filter((n) =&gt; n % 2 === 0); // DEVUELVE array nuevo
+
+// LocalStorage: guardar, leer y borrar
+localStorage.setItem("theme", "dark");
+const theme = localStorage.getItem("theme"); // "dark" o null
+localStorage.removeItem("theme");
+localStorage.clear();
+
+// Guardar array y leerlo con fallback seguro
+const tasks = [
+  { id: 1, text: "Estudiar", done: false },
+  { id: 2, text: "Entrenar", done: true },
+];
+localStorage.setItem("tasks", JSON.stringify(tasks));
+const raw = localStorage.getItem("tasks");
+const tasksFromStorage = raw ? JSON.parse(raw) : [];
+
+// Patrón CRUD simple con LocalStorage
+const KEY = "tasks";
+const loadTasks = () =&gt; {
+  const storedTasks = localStorage.getItem(KEY);
+  return storedTasks ? JSON.parse(storedTasks) : [];
+};
+const saveTasks = (tasks) =&gt; {
+  localStorage.setItem(KEY, JSON.stringify(tasks));
+};
+
+// Crear
+const currentTasks = loadTasks();
+currentTasks.push({ id: Date.now(), text: "Nueva", done: false });
+saveTasks(currentTasks);
+
+// Actualizar (toggle)
+const updated = loadTasks().map((t) =&gt;
+  t.id === 1 ? { ...t, done: !t.done } : t
+);
+saveTasks(updated);
+
+// Borrar
+const next = loadTasks().filter((t) =&gt; t.id !== 1);
+saveTasks(next);</code></pre>
+          </section>
+        </article>
+      </section>
+
+      <section class="cheatsheet-best-practices" id="mejores-practicas" aria-labelledby="best-practices-title">
+        <h2 id="best-practices-title">Buenas prácticas</h2>
+        <ul>
+          <li><code>const</code> por defecto, <code>let</code> si reasignas, evita <code>var</code>.</li>
+          <li>Nombres claros en <code>camelCase</code>: <code>isLoading</code>, <code>getUser</code>.</li>
+          <li>Funciones cortas y con una sola responsabilidad.</li>
+          <li>Comenta el por qué, no el qué.</li>
+          <li>Usa <code>===</code> y <code>!==</code> (comparación estricta: valor y tipo).</li>
+          <li>Usa <code>querySelector</code> / <code>querySelectorAll</code> como estándar.</li>
+          <li><code>innerHTML</code> inserta HTML (usar con cuidado); <code>textContent</code> inserta solo texto.</li>
+          <li>Para CSS desde JS, clases con <code>classList</code> son recomendadas.</li>
+        </ul>
+      </section>
     </main>
     <footer></footer>
-</body>
+  </body>
 </html>
