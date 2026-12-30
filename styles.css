@@ -915,6 +915,13 @@ body.dark-mode .cheatsheet-code pre {
   margin-top: var(--spacing-lg);
 }
 
+#resource-filters{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+}
+
 .resource-category{
   flex: 1 1 260px;
   max-width: 360px;
@@ -931,11 +938,26 @@ body.dark-mode .cheatsheet-code pre {
   font-size: var(--fs-lg);
 }
 
-.resource-category ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.resource-filter {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-full);
+  color: var(--accent);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.resource-filter:hover,
+.resource-filter.is-active{
+  color: var(--white);
+  background: var(--accent);
+}
+
+.resource-category[hidden]{
+  display: none;
+}
+
+.resource-item a:hover,
+.resource-item a:focus-visible{
+  text-decoration: underline;
 }
